@@ -35,6 +35,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import org.springframework.core.annotation.Order;
+import org.springframework.session.KylinCustomSessionIdGenerator;
 import org.springframework.session.Session;
 import org.springframework.session.SessionRepository;
 
@@ -127,6 +128,7 @@ public class SessionRepositoryFilter<S extends Session> extends OncePerRequestFi
 			throw new IllegalArgumentException("sessionRepository cannot be null");
 		}
 		this.sessionRepository = sessionRepository;
+		this.sessionRepository.setSessionIdGenerator(KylinCustomSessionIdGenerator.getInstance());
 	}
 
 	/**

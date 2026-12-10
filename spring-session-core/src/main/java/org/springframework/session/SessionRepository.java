@@ -68,4 +68,6 @@ public interface SessionRepository<S extends Session> {
 	 */
 	void deleteById(String id);
 
+	void setSessionIdGenerator(SessionIdGenerator sessionIdGenerator);
+
 }

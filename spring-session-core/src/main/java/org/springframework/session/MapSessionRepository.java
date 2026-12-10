@@ -105,6 +105,7 @@ public class MapSessionRepository implements SessionRepository<MapSession> {
 		return result;
 	}
 
+	@Override
 	public void setSessionIdGenerator(SessionIdGenerator sessionIdGenerator) {
 		Assert.notNull(sessionIdGenerator, "sessionIdGenerator cannot be null");
 		this.sessionIdGenerator = sessionIdGenerator;
